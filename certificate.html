@@ -6,7 +6,8 @@
 <title>JustServology Certificate</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Grenze+Gotisch:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Grenze+Gotisch:wght@500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="https://learnjustserve.org/favicon.ico" sizes="32x32"><link rel="icon" href="https://learnjustserve.org/assets/favicon.svg" type="image/svg+xml">
 <style>
   :root {
     --ink: #1F2E4A;
@@ -20,7 +21,25 @@
     --serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--serif); }
+  /* LearnJustServe site colors, for the page around the certificate */
+  :root { --site-blue: #009eb9; --site-charcoal: #444444; --site-orange: #ef5e39; --site-line: #e5e3e3; --site-soft: #64686c; --site-leaf: #e3f4f7;
+          --site-sans: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  body { margin: 0; background: #fff; color: var(--site-charcoal); font-family: var(--site-sans); }
+  .cert { color: var(--ink); font-family: var(--serif); }
+
+  /* ---------- Site header, title band and footer ---------- */
+  .top { background: var(--site-charcoal); }
+  .top .wrap, .pagehead .wrap, .sitefoot .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .top .wrap { display: flex; align-items: center; min-height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .pagehead { background: var(--site-blue); color: #fff; padding: 28px 0; }
+  .pagehead h1 { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 600; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.12; margin: 0 0 6px; }
+  .pagehead p { margin: 0; font-size: 18px; font-weight: 700; }
+  .pagehead a { color: #fff; }
+  .sitefoot { background: var(--site-charcoal); color: #e5e3e3; padding: 28px 0; font-size: 15px; }
+  .sitefoot a { color: #fff; }
+  .sitefoot p { margin: 0 0 8px; }
 
   /* ---------- On-screen controls ---------- */
   .controls {
@@ -28,20 +47,25 @@
     display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end;
   }
   .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; }
-  .field label { font-size: 1.1rem; font-weight: 600; }
+  .field label { font-size: 1.1rem; font-weight: 700; }
+  .field.main label { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; color: var(--site-charcoal); }
   .field input, .field select {
-    font: inherit; font-size: 1.25rem; padding: 10px 12px;
-    border: 1px solid #8F99A8; border-radius: 6px; background: #fff; color: var(--ink);
+    font: inherit; font-size: 1.25rem; padding: 10px 14px;
+    border: 2px solid var(--site-line); border-radius: 10px; background: #fff; color: var(--site-charcoal);
   }
+  .field.main input { font-size: 1.4rem; padding: 12px 16px; border: 3px solid var(--site-blue); background: var(--site-leaf); }
+  .field.main input:focus { background: #fff; }
   .field[hidden] { display: none; }
   button {
     font: inherit; font-size: 1.2rem; font-weight: 600; padding: 11px 22px;
-    border: none; border-radius: 6px; background: var(--ink); color: #fff; cursor: pointer;
+    border: none; border-radius: 999px; background: var(--site-blue); color: #fff; cursor: pointer; min-height: 50px;
   }
-  button:hover { background: #2B3F63; }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  button:hover { background: #007a90; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--site-orange); outline-offset: 2px; }
   .hint { max-width: 1100px; margin: 0 auto; padding: 4px 20px 18px; font-size: 1.1rem; line-height: 1.45; }
-  .hint.error { color: #8B1E1E; font-weight: 600; }
+  .hint.error { color: #b8361a; font-weight: 700; }
+  .stage .cert { margin-top: 6px; }
+  main { background: #f7f7f7; padding-bottom: 8px; }
   .stage { max-width: 1100px; margin: 0 auto; padding: 0 20px 48px; }
 
   /* ---------- The certificate ---------- */
@@ -106,7 +130,8 @@
   @page { size: letter landscape; margin: 0; }
   @media print {
     body { background: none; }
-    .controls, .hint { display: none !important; }
+    .controls, .hint, .top, .pagehead, .sitefoot { display: none !important; }
+    main { background: none; padding: 0; }
     .stage { max-width: none; margin: 0; padding: 0; }
     .cert { width: 11in; height: 8.5in; aspect-ratio: auto; box-shadow: none; }
     .name.empty { color: transparent; }
@@ -117,10 +142,19 @@
 </head>
 <body>
 
+<header class="top"><div class="wrap">
+<a class="brand" href="https://learnjustserve.org/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="5" fill="#fff"/><g fill="none" stroke="#009eb9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 16L20 9.5 34.5 16 20 22.5z"/><path d="M11.5 19.2v6.3c0 2.3 3.8 4 8.5 4s8.5-1.7 8.5-4v-6.3"/><path d="M34.5 16v8.5"/><path d="M34.5 24.5l-1.6 4h3.2z"/></g></svg>Learn JustServe</a>
+</div></header>
+<section class="pagehead"><div class="wrap">
+<h1>Create your diploma</h1>
+<p>Congratulations on finishing your lessons!</p>
+</div></section>
+
+<main>
 <div class="controls">
-  <div class="field">
+  <div class="field main">
     <label for="studentName">Your name, as you want it on the certificate</label>
-    <input id="studentName" type="text" maxlength="60" autocomplete="name" placeholder="Type your full name">
+    <input id="studentName" type="text" maxlength="60" autocomplete="name" placeholder="Type your full name here" autofocus>
   </div>
   <div class="field" id="degreeField" hidden>
     <label for="degreeSelect">Degree earned</label>
@@ -166,6 +200,13 @@
     <p class="disclaimer">LearnJustServe does not assert or imply that this diploma is a legitimate representation of achievement from any accredited school or institution. It is for entertainment only.</p>
   </div>
 </div>
+
+</main>
+
+<footer class="sitefoot"><div class="wrap">
+<p>Learn JustServe is an independent volunteer training site. <a href="https://learnjustserve.org/">Back to LearnJustServe.org</a> · <a href="https://learnjustserve.org/feedback.html">Send feedback</a></p>
+<p style="font-size:13px;color:#d4d2d2">The LearnJustServe.org website is not an official website of JustServe.org or The Church of Jesus Christ of Latter-day Saints.</p>
+</div></footer>
 
 <script>
   /* ===== Edit degree wording here ===== */
